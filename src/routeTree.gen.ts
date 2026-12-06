@@ -19,6 +19,7 @@ import { Route as RegionsRouteImport } from './routes/regions'
 import { Route as SareesRouteImport } from './routes/sarees'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as ThanksRouteImport } from './routes/thanks'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedAdminSetupRouteImport } from './routes/_authenticated/admin-setup'
@@ -89,6 +90,11 @@ const SearchRoute = SearchRouteImport.update({
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThanksRoute = ThanksRouteImport.update({
+  id: '/thanks',
+  path: '/thanks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
@@ -223,6 +229,7 @@ export interface FileRoutesByFullPath {
   '/sarees': typeof SareesRouteWithChildren
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
+  '/thanks': typeof ThanksRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/account': typeof AuthenticatedAccountRoute
   '/admin-setup': typeof AuthenticatedAdminSetupRoute
@@ -255,6 +262,7 @@ export interface FileRoutesByTo {
   '/regions': typeof RegionsRoute
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
+  '/thanks': typeof ThanksRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin-setup': typeof AuthenticatedAdminSetupRoute
   '/category/$slug': typeof CategorySlugRoute
@@ -289,6 +297,7 @@ export interface FileRoutesById {
   '/sarees': typeof SareesRouteWithChildren
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
+  '/thanks': typeof ThanksRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin-setup': typeof AuthenticatedAdminSetupRoute
@@ -324,6 +333,7 @@ export interface FileRouteTypes {
     | '/sarees'
     | '/search'
     | '/shop'
+    | '/thanks'
     | '/admin'
     | '/account'
     | '/admin-setup'
@@ -356,6 +366,7 @@ export interface FileRouteTypes {
     | '/regions'
     | '/search'
     | '/shop'
+    | '/thanks'
     | '/account'
     | '/admin-setup'
     | '/category/$slug'
@@ -389,6 +400,7 @@ export interface FileRouteTypes {
     | '/sarees'
     | '/search'
     | '/shop'
+    | '/thanks'
     | '/_authenticated/admin'
     | '/_authenticated/account'
     | '/_authenticated/admin-setup'
@@ -424,6 +436,7 @@ export interface RootRouteChildren {
   SareesRoute: typeof SareesRouteWithChildren
   SearchRoute: typeof SearchRoute
   ShopRoute: typeof ShopRoute
+  ThanksRoute: typeof ThanksRoute
   CategorySlugRoute: typeof CategorySlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
   StateSlugRoute: typeof StateSlugRoute
@@ -500,6 +513,13 @@ declare module '@tanstack/react-router' {
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thanks': {
+      id: '/thanks'
+      path: '/thanks'
+      fullPath: '/thanks'
+      preLoaderRoute: typeof ThanksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/account': {
@@ -736,6 +756,7 @@ const rootRouteChildren: RootRouteChildren = {
   SareesRoute: SareesRouteWithChildren,
   SearchRoute: SearchRoute,
   ShopRoute: ShopRoute,
+  ThanksRoute: ThanksRoute,
   CategorySlugRoute: CategorySlugRoute,
   ProductSlugRoute: ProductSlugRoute,
   StateSlugRoute: StateSlugRoute,
