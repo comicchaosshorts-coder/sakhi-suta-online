@@ -1,15 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "@tanstack/react-router";
-import { ChevronUp, Facebook, Instagram } from "lucide-react";
+import { ChevronUp, Facebook, Instagram, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getSiteSettings } from "@/lib/site.functions";
-import { parseSocialSettings, SOCIAL_PLATFORMS } from "@/lib/social-settings";
+import { parseSocialSettings, type SocialPlatform } from "@/lib/social-settings";
 
 function WhatsAppIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-4.6A8.5 8.5 0 1 1 20.5 11.5Z" /><path d="M8 7.5c-.6 0-1 1-.8 2 .6 3 3.7 5.6 6.5 6 .9.1 2-.6 2-1.2l-2.4-1.4-.9 1c-1.5-.6-2.5-1.6-3.1-3l.9-.8L9 7.5Z" /></svg>;
 }
-const icons = { whatsapp: WhatsAppIcon, facebook: Facebook, instagram: Instagram };
+const icons = { whatsapp: WhatsAppIcon, facebook: Facebook, instagram: Instagram, phone: Phone, email: Mail };
+const labels: Record<SocialPlatform, string> = {
+  whatsapp: "WhatsApp",
+  facebook: "Facebook",
+  instagram: "Instagram",
+  phone: "Call",
+  email: "Email",
+};
+const launcherOrder: SocialPlatform[] = ["instagram", "whatsapp", "phone", "email", "facebook"];
 
 export function SocialLauncher() {
   const pathname = useLocation({ select: (location) => location.pathname });
@@ -20,7 +28,7 @@ export function SocialLauncher() {
   const [placement, setPlacement] = useState({ side: "left", bottom: 16 });
   const root = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const links = settings ? SOCIAL_PLATFORMS.filter((platform) => settings[platform].enabled) : [];
+  const links = settings ? launcherOrder.filter((platform) => settings[platform].enabled) : [];
   const visible = customerPage && settings?.enabled && links.length > 0;
 
   useEffect(() => { setOpen(false); }, [pathname, visible]);
@@ -47,6 +55,7 @@ export function SocialLauncher() {
         const width = window.innerWidth;
         const viewHeight = window.visualViewport?.height ?? window.innerHeight;
         const safeBottom = Number.parseFloat(getComputedStyle(root.current ?? document.documentElement).getPropertyValue("--social-safe-bottom")) || 0;
+        const minimumBottom = Math.max(0, Math.min(16, viewHeight - height - safeBottom - 8));
         const obstacles = Array.from(document.querySelectorAll<HTMLElement>("button, input, textarea, select, a, [role='dialog']")).filter((el) => {
           if (root.current?.contains(el) || el.getClientRects().length === 0) return false;
           if (el.tagName !== "A") return true;
@@ -54,7 +63,7 @@ export function SocialLauncher() {
           return position === "fixed" || position === "sticky" || /checkout|buy now|add to cart|payment|support|whatsapp/i.test(`${el.textContent} ${el.getAttribute("aria-label")}`);
         }).map((el) => el.getBoundingClientRect());
         const preferred = settings?.position ?? "left";
-        for (let bottom = 16; bottom < Math.max(32, viewHeight - height - 96); bottom += 64) {
+        for (let bottom = minimumBottom; bottom < Math.max(minimumBottom + 1, viewHeight - height - 96); bottom += 64) {
           for (const side of [preferred, preferred === "left" ? "right" : "left"]) {
             const left = side === "left" ? 16 : width - 68;
             const top = viewHeight - bottom - safeBottom - height;
@@ -81,9 +90,15 @@ export function SocialLauncher() {
       <div id="sakhi-social-links" className="social-launcher-links" inert={!open} aria-hidden={!open}>
         {links.map((platform) => {
           const Icon = icons[platform];
-          const label = platform === "whatsapp" ? "WhatsApp" : platform === "facebook" ? "Facebook" : "Instagram";
+          const label = labels[platform];
+          const opensInNewTab = platform === "whatsapp" || platform === "facebook" || platform === "instagram";
+          const accessibleLabel = platform === "instagram"
+            ? "Sakhi Suta on Instagram (opens in a new tab)"
+            : platform === "facebook"
+              ? "Sakhi Suta on Facebook (opens in a new tab)"
+              : label;
           return <Button key={platform} asChild size="icon" variant="outline" className="social-launcher-icon">
-            <a href={settings[platform].url} target="_blank" rel="noopener noreferrer" aria-label={`Sakhi Suta on ${label} (opens in a new tab)`} title={label} onClick={() => { setOpen(false); toggle.current?.focus(); }}><Icon /></a>
+            <a href={settings[platform].url} target={opensInNewTab ? "_blank" : undefined} rel={opensInNewTab ? "noopener noreferrer" : undefined} aria-label={accessibleLabel} title={label} onClick={() => { setOpen(false); toggle.current?.focus(); }}><Icon /></a>
           </Button>;
         })}
       </div>
