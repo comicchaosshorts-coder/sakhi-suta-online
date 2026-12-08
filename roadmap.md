@@ -11,4 +11,4 @@
 - [x] Verify banner placement, image loading, products, routes, and errors.
 - [x] Add a shared animated customer social launcher with existing admin settings.
 - [x] Verify toggles, dismissal, Instagram, navigation, and safe placement.
-- [ ] Activate and test official WhatsApp and Facebook destinations — awaiting verified URLs.
+- [ ] Configure and verify Facebook destination — waiting on the official URL; WhatsApp, phone, and email are configured and tested.
