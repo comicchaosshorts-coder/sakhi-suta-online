@@ -25,6 +25,22 @@ export async function resolveImage(
     if (markerIndex < 0) return ref;
     key = decodeURIComponent(ref.slice(markerIndex + marker.length).split("?")[0]);
   }
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY && !key.includes("..")) {
+    try {
+      const fsMod = "node:fs";
+      const pathMod = "node:path";
+      const [{ existsSync }, { resolve }] = await Promise.all([
+        import(/* @vite-ignore */ fsMod),
+        import(/* @vite-ignore */ pathMod),
+      ]);
+      const localPath = resolve(process.cwd(), "public", "images", bucket, key);
+      if (existsSync(localPath)) {
+        return `/images/${bucket}/${key.split("/").map(encodeURIComponent).join("/")}`;
+      }
+    } catch {
+      // Fall back to the media proxy endpoint when local assets are unavailable.
+    }
+  }
   return `/api/public/media?bucket=${encodeURIComponent(bucket)}&key=${encodeURIComponent(key)}`;
 }
 

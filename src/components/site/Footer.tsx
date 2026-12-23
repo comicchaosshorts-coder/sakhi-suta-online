@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Mail, Phone } from "lucide-react";
-import logoAsset from "@/assets/sakhi-suta-logo.png.asset.json";
 
 const phone = "+91 63706 00422";
 const email = "sakhisutaofficialpi@gmail.com";
@@ -13,7 +12,7 @@ export function Footer() {
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
             <img
-              src={logoAsset.url}
+              src="/images/sakhi-suta-logo.png"
               alt="Sakhi Suta"
               className="h-12 w-12 rounded-full object-contain"
             />

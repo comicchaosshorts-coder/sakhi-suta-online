@@ -16,6 +16,9 @@ dist-ssr
 .nitro
 *.local
 
+# Downloaded local media assets (do not commit)
+public/images/
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

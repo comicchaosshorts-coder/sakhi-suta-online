@@ -7,7 +7,6 @@ import { useHydrated } from "@/lib/hooks";
 import { supabase } from "@/integrations/supabase/client";
 import { listPromoContent } from "@/lib/promos.functions";
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
-import logoAsset from "@/assets/sakhi-suta-logo.png.asset.json";
 
 export function Header() {
   const hydrated = useHydrated();
@@ -43,7 +42,7 @@ export function Header() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 md:px-8">
         <Link to="/" className="group flex items-center gap-3">
           <img
-            src={logoAsset.url}
+            src="/images/sakhi-suta-logo.png"
             alt="Sakhi Suta — Weaving Bonds, Celebrating Women"
             className="h-12 w-12 rounded-full object-contain md:h-14 md:w-14"
           />

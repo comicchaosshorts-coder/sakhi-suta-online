@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Clock3, RefreshCcw, Sparkles, Truck, WalletCards } from "lucide-react";
 import { listBenefits } from "@/lib/benefits.functions";
-import logoAsset from "@/assets/sakhi-suta-logo.png.asset.json";
 
 const icons = {
   clock: Clock3,
@@ -53,7 +52,7 @@ export function BenefitsSection() {
         </div>
         <div className="absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-cream p-1.5 min-[380px]:p-2 md:p-3">
           <img
-            src={logoAsset.url}
+            src="/images/sakhi-suta-logo.png"
             alt="Sakhi Suta — Weaving Bonds, Celebrating Women"
             className="h-14 w-14 object-contain min-[380px]:h-16 min-[380px]:w-16 md:h-24 md:w-24"
           />
